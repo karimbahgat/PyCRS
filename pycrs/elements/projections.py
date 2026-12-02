@@ -220,6 +220,13 @@ class LambertConformalConic(Projection):
         esri_wkt = "Lambert_Conformal_Conic",
         )
 
+class LambertConformalConic2SP(Projection):
+    name = ProjName(
+        proj4 = "lcc",
+        ogc_wkt = "Lambert_Conformal_Conic_2SP",
+        esri_wkt = "Lambert_Conformal_Conic",
+        )
+
 class Krovak(Projection):
     name = ProjName(
         proj4 = "krovak",
