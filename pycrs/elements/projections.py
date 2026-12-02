@@ -17,9 +17,7 @@ def find(projname, crstype, strict=False):
     """
     if not strict:
         projname = projname.lower().replace(" ","_")
-    for itemname,item in globals().items():
-        if itemname.startswith("_"):
-            continue
+    for item in Projection.__subclasses__():
         try:
             if hasattr(item.name, crstype):
                 itemname = getattr(item.name, crstype)
@@ -27,7 +25,7 @@ def find(projname, crstype, strict=False):
                     itemname = itemname.lower().replace(" ","_")
                 if projname == itemname:
                     return item
-        except:
+        except AttributeError:
             pass
     else:
         return None
@@ -35,7 +33,7 @@ def find(projname, crstype, strict=False):
 
 
 ##+proj      Projection name (see `proj -l`)
-class Projection:
+class Projection(object):
     proj4 = "+proj"
     ogc_wkt = "PROJECTION"
     esri_wkt = "PROJECTION"
@@ -76,13 +74,6 @@ class Robinson(Projection):
         proj4 = "robin",
         ogc_wkt = "Robinson",
         esri_wkt = "Robinson",
-        )
-
-class UTM(Projection):
-    name = ProjName(
-        proj4 = "utm",
-        ogc_wkt = "Transverse_Mercator",
-        esri_wkt = "Transverse_Mercator",
         )
 
 class ObliqueMercator(Projection):
@@ -132,6 +123,13 @@ class EquiRectangular(Projection):
 class TransverseMercator(Projection):
     name = ProjName(
         proj4 = "tmerc",
+        ogc_wkt = "Transverse_Mercator",
+        esri_wkt = "Transverse_Mercator",
+        )
+
+class UTM(Projection):
+    name = ProjName(
+        proj4 = "utm",
         ogc_wkt = "Transverse_Mercator",
         esri_wkt = "Transverse_Mercator",
         )
