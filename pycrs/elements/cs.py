@@ -5,6 +5,8 @@ Coordinate system (CS) classes of different types.
 from . import directions
 from . import datums
 from . import ellipsoids
+from . import parameters
+from . import projections
 
 from .. import utils
 
@@ -176,7 +178,19 @@ class ProjCS(CS):
         """
         string = "%s" % self.proj.to_proj4()
         string += " %s" % self.geogcs.to_proj4(toplevel=False)
-        string += " " + " ".join(param.to_proj4() for param in self.params)
+        lonc_projs = (
+            projections.ObliqueMercator,
+            projections.ObliqueCylindricalEqualArea,
+        )
+        param_strs = []
+        for param in self.params:
+            if isinstance(param, parameters.LongitudeCenter) and not isinstance(
+                self.proj, lonc_projs
+            ):
+                param_strs.append("+lon_0=%s" % param.value)
+            else:
+                param_strs.append(param.to_proj4())
+        string += " " + " ".join(param_strs)
         string += " %s" % self.unit.to_proj4()
         string += " +axis=" + self.twin_ax[0].proj4 + self.twin_ax[1].proj4 + "u" # up set as default because only proj4 can set it I think...
         string += " +no_defs"
