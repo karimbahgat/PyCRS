@@ -175,6 +175,24 @@ class LatitudeOrigin:
     def to_geotiff(self):
         pass
         #return "ProjCenterLat"
+
+##+lat_0     Latitude of center
+class LatitudeCenter:
+    proj4 = "+lat_0"
+    ogc_wkt = "latitude_of_center"
+    esri_wkt = "Latitude_Of_Center"
+
+    def __init__(self, value):
+        self.value = value
+
+    def to_proj4(self):
+        return "+lat_0=%s" %self.value
+
+    def to_ogc_wkt(self):
+        return 'PARAMETER["latitude_of_center", %s]' %self.value
+
+    def to_esri_wkt(self):
+        return 'PARAMETER["Latitude_Of_Center", %s]' %self.value
     
 ##+lat_1     Latitude of first standard parallel
 class LatitudeFirstStndParallel:
